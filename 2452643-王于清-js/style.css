@@ -1,0 +1,92 @@
+:root{
+  --bg:#071428;        /* 页面背景（深蓝） */
+  --container:#0b1b27; /* 容器背景（深色） */
+  --card:#0e2430;      /* 卡片/面板背景 */
+  --accent:#ff6b6b;    /* 主按钮珊瑚色 */
+  --accent-2:#4fb3ff;  /* 进度/高亮蓝 */
+  --muted:#8fa6b6;     /* 次要文字 */
+  --text:#e9f5fb;      /* 主要文字 */
+  --input-bg:#071823;  /* 输入框背景 */
+  --input-border:rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans CJK SC", system-ui, sans-serif;
+  background:var(--bg); /* 纯色背景（无渐变） */
+  color:var(--text);
+  display:flex;
+  /* 在大屏时垂直居中；在小屏仍保持靠上排版（由 media 查询覆盖） */
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+  min-height:100vh;
+}
+
+.container{
+  width:min(1200px, 96vw);
+  max-width:1200px;
+  background:var(--container); /* 纯色容器 */
+  border-radius:12px;
+  padding:28px;
+  box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+  display:grid;
+  grid-template-columns: 1fr 340px; /* 左：计时区，右：设置 */
+  gap:28px;
+  align-items:center;
+  min-height:520px; /* 保持卡片在高分辨率下有合适高度 */
+}
+
+h1{margin:0 0 12px 0;color:var(--text)}
+/* 让标题跨两列，始终在容器上方居中对齐 */
+h1{grid-column:1 / -1;text-align:left}
+
+.left-card{
+  background:var(--card);
+  padding:28px 26px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.timer-panel{display:flex;flex-direction:column;align-items:center;gap:18px}
+.progress-wrap{position:relative;width:clamp(200px, 22vw, 320px);height:clamp(200px, 22vw, 320px)}
+.timer-display{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#mode-label{font-size:16px;color:var(--muted);margin-bottom:6px}
+.timer-display #time{font-size:clamp(36px, 6vw, 64px);font-weight:700;color:var(--text);line-height:1}
+.controls{display:flex;gap:10px;margin-top:10px}
+.controls button{padding:10px 16px;border-radius:10px;border:1px solid var(--input-border);background:transparent;color:var(--text);cursor:pointer}
+.controls button#startBtn{background:var(--accent);color:#fff;border:none}
+.controls button#startBtn:hover{filter:brightness(0.98)}
+.controls button:disabled{opacity:0.5;cursor:not-allowed}
+.meta{display:flex;gap:18px;color:var(--muted);font-size:14px;margin-top:12px}
+
+.settings{display:flex;flex-direction:column;gap:10px;padding:12px 6px}
+.settings-panel{background:var(--card);padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);margin:8px 0}
+.settings input[type=number]{width:90px;padding:8px;border-radius:8px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text)}
+.settings-actions{display:flex;gap:10px;margin-top:8px}
+.settings-actions button{padding:8px 12px;border-radius:8px;border:1px solid var(--input-border);background:transparent;color:var(--text);cursor:pointer}
+
+footer{grid-column:1 / -1;margin-top:12px;color:var(--muted);font-size:13px}
+
+.progress-ring{transform:rotate(-90deg)}
+.progress-ring__bg{stroke:rgba(255,255,255,0.03)}
+.progress-ring__circle{transition:stroke-dashoffset 0.5s linear;stroke:var(--accent-2);stroke-width:12}
+
+@media(max-width:880px){
+  /* 窄屏时切换为单列，靠上对齐以便内容从顶部开始 */
+  body{align-items:flex-start;padding:18px}
+  .container{grid-template-columns: 1fr; padding:16px; min-height:0}
+  h1{margin-bottom:8px}
+  .progress-wrap{width:200px;height:200px}
+  .timer-display #time{font-size:44px}
+  .left-card{padding:18px}
+}
+
+ 

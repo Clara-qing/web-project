@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= initial-scale=1.0">
+    <title>Welcome to Zootopia!</title>
+    <link rel="stylesheet" href="Style.css">
+    <!--<style>
+        h2{
+            color:red;
+        }
+        p{
+            color:blue;
+            font-size:36px;
+        }
+    </style>
+    -->
+</head>
+<body>
+    <header>                                             <!--header包含网站的Logo等页首相关资讯-->
+    <button class="menu">&#9776;</button>                <!--汉堡选单的字符代码-->
+    <h1>Zootopia</h1>
+    <nav>                                                 <!--nav防止网站的导览列或主选单-->
+    <ul>                                                               
+        <li><a href="#">Explore Zootopia</a></li>
+        <li><a href="#">Relive Classics</a></li>
+        <li><a href="#">Embrace the Spirit</a></li>
+    </ul>
+    </nav>
+    </header>
+
+    <main>                                                <!--main网页主要内容-->
+    <section class="news">
+    <h2 style="color:red">Welcome to Zootopia!</h2>
+    <p><strong> Where anything is possible.</strong></p>
+    <p><em><a href="#">more</a></em></p>
+    </section>
+
+    <section class="slogan">
+    <!--
+    <ol>
+        <li>要点一</li>
+        <li>要点二</li>
+        <li>要点三</li>
+    </ol>
+    -->
+    <blockquote>"Life's a little messy. We all make mistakes. <br>What matters is you start to change."</blockquote>
+    </section>
+
+    <section class="shop">
+    <img src="images/theme.png" alt="Zootopia">
+
+    <div class="info">                                      <!--把三个区块简化成两个，再使用flex布局-->
+    <h2>Zootopia inspires us to be brave and chase what we love!</h2>
+    <p>Break prejudices, embrace diversity. <br>
+     Persist in dreams and trust your partners!</p>
+    </div>
+
+    </section>
+
+    <section class="product">
+        <div>
+            <img src="images/p1.png" alt=" Judy Hopps">
+            <h3> Judy Hopps</h3>
+            <p>"Prejudice exists, but I choose to trust." <br> —  Cool exterior, warm heart</p>
+        </div>
+         <div>
+            <img src="images/p2.png" alt="Nick Wilde">
+            <h3>Nick Wilde</h3>
+            <p>"Prejudice exists, but I choose to trust." <br> — Cool exterior, warm heart</p>
+        </div>
+         <div>
+            <img src="images/p3.png" alt="Flash">
+            <h3>Flash</h3>
+            <p>"Take it easy, good things take time."<br>— Contrastingly cute sloth</p>
+        </div>
+        <br>
+        <div>
+            <img src="images/p4.png" alt="Clawhauser">
+            <h3> Clawhauser</h3>
+            <p>"Donuts make everything better!" <br>  — Friendly and gluttonous cheetah cop</p>
+        </div>
+         <div>
+            <img src="images/p5.png" alt="Gazelle">
+            <h3> Gazelle</h3>
+            <p>"Unite as one! Celebrate diversity!" <br> — Positive superpop star</p>
+        </div>
+         <div>
+            <img src="images/p6.png" alt="Chief Bogo">
+            <h3>Chief Bogo</h3>
+            <p>"Prove your worth with actions."<br> — Stern but fair buffalo chief</p>
+        </div>
+    </section>
+
+    <section class="newsletter">                                   <!--表单-->
+        <p>Zootopia's story never ends. May you be brave to chase dreams in real life</p> 
+        <form>
+            <input type="email" placeholder="请输入您的 Email" required>
+            <button type="submit">送出</button>
+        </form>
+
+    </section>
+    </main>
+
+    <footer>
+        <p>Copyright @ 2016 Disney Enterprises, Inc. All Rights Reserved. </p>
+    </footer>
+</body>
+</html>
